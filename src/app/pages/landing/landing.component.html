@@ -1,0 +1,179 @@
+<main class="relative min-h-screen w-full overflow-hidden bg-[#0D1117] font-sans text-white">
+  <app-navbar *ngIf="currentStep !== 'loading'" class="fixed top-0 left-0 w-full z-50"></app-navbar>
+
+  <div *ngIf="currentStep !== 'landing' && currentStep !== 'loading' && currentStep !== 'result'" class="fixed top-0 left-0 w-full h-2 z-50">
+    <div class="h-full bg-[#00C07F] transition-all duration-300" [style.width]="
+      currentStep === 'location' ? '25%' :
+      currentStep === 'type' ? '50%' :
+      currentStep === 'audience' ? '75%' :
+      currentStep === 'feel' ? '100%' : '0%'"></div>
+  </div>
+
+  <div *ngIf="currentStep !== 'loading'" class="bg-overlay-top absolute pointer-events-none z-0"></div>
+  <div *ngIf="currentStep !== 'loading'" class="bg-overlay-bottom absolute pointer-events-none z-0"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-[104px]">
+    
+    <ng-container *ngIf="currentStep === 'landing'">
+      <section class="pt-[220px] flex flex-col items-center gap-[5px]">
+        <div class="flex flex-col items-center text-center gap-12">
+          <h1 class="text-white text-[64px] font-bold leading-[1.1]">
+            Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your Accommodation
+          </h1>
+          <p class="text-[#BFC5D1] text-[20px] max-w-[700px]">
+            From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.
+          </p>
+        </div>
+        <div class="flex justify-center items-center gap-4 mt-2 px-[377px]">
+          <div class="business-input-container w-[511px] h-16 flex items-center">
+            <input
+              type="text"
+              [(ngModel)]="businessName"
+              placeholder="Enter your business name"
+              class="w-full h-full bg-transparent text-white px-4 outline-none placeholder:text-[#4B5563]"
+            >
+          </div>
+          <button (click)="startIdentity()" class="h-16 px-8 bg-[#00C07F] hover:bg-opacity-90 text-white font-bold rounded-lg flex items-center gap-2 transition-all whitespace-nowrap">
+            Start your identity →
+          </button>
+        </div>
+      </section>
+      
+      <section class="mt-[120px] w-[1248px] h-[314px] mb-[120px] mx-auto flex relative">
+        <div class="absolute top-[59px] left-0 w-[195px] h-[197px] rounded-2xl bg-[#EEE6D866] overflow-hidden">
+          <img src="assets/images/landing-section/desert.png" alt="Desert Coffee House" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-[22px] left-[211px] w-[194px] h-[271px] rounded-2xl overflow-hidden">
+          <img src="assets/images/landing-section/oasis.png" alt="The Oasis" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-0 left-[421px] w-[406px] h-[314px] rounded-2xl overflow-hidden shadow-[0px_4px_30px_2px_rgba(141,143,255,0.5)]">
+          <img src="assets/images/landing-section/desert-inc.png" alt="Desert Inc" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-[22px] left-[843px] w-[194px] h-[271px] rounded-2xl overflow-hidden">
+          <img src="assets/images/landing-section/samantha.png" alt="Samantha Mysterious" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-[59px] left-[1053px] w-[195px] h-[197px] rounded-2xl overflow-hidden">
+          <img src="assets/images/landing-section/botanical.png" alt="Botanical" class="w-full h-full object-cover">
+        </div>
+      </section>
+    </ng-container>
+
+    <ng-container *ngIf="['location', 'type', 'audience', 'feel'].includes(currentStep)">
+       <div class="pt-[220px] relative">
+          <button (click)="backStep()" class="absolute left-[-40px] top-[230px] flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+            <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path stroke="#8D8FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <section *ngIf="currentStep === 'location'" class="flex flex-col items-center">
+            <h2 class="text-[48px] font-bold">Where is your business located?</h2>
+            <p class="text-[#BFC5D1] mt-2 text-center">Help us reflect your destination through colors, symbols, and visual style.</p>
+            <div class="mt-8 w-[500px] h-16 relative">
+              <select [(ngModel)]="location"
+                class="w-full h-full bg-[#161B22] text-white rounded-lg px-4 text-lg border-2 border-transparent focus:border-[#8D8FFF] focus:shadow-[0_0_12px_0_#8D8FFF80] transition-all outline-none appearance-none">
+                <option value="" disabled selected>Select Location</option>
+                <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+              </select>
+              <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#8D8FFF]" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#8D8FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <button (click)="nextStep()" [disabled]="!location" class="mt-8 bg-[#00C07F] px-8 py-4 rounded-lg text-white font-bold disabled:opacity-50">Continue →</button>
+            <div class="mt-4 text-[#BFC5D1]">1/4</div>
+          </section>
+
+          <section *ngIf="currentStep === 'type'" class="flex flex-col items-center">
+            <h2 class="text-[48px] font-bold">What Kind of place is it?</h2>
+            <p class="text-[#BFC5D1] mt-2 text-center">Tell us what type of experience you offer to your guests.</p>
+            <div class="mt-8 grid grid-cols-5 gap-6 w-full max-w-[900px]">
+              <div *ngFor="let type of accommodationTypes"
+                (click)="accommodationType = type"
+                [ngClass]="accommodationType === type ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl bg-[#161B22] h-[120px] flex items-center justify-center font-bold text-lg text-white transition-all select-none">
+                {{ type }}
+              </div>
+            </div>
+            <button (click)="nextStep()" [disabled]="!accommodationType" class="mt-8 bg-[#00C07F] px-8 py-4 rounded-lg text-white font-bold disabled:opacity-50">Continue →</button>
+            <div class="mt-4 text-[#BFC5D1]">2/4</div>
+          </section>
+
+          <section *ngIf="currentStep === 'audience'" class="flex flex-col items-center">
+            <h2 class="text-[48px] font-bold">Who's your audience</h2>
+            <p class="text-[#BFC5D1] mt-2 text-center">This ensures the brand visuals appeal to the guests you want to attract.</p>
+            <div class="mt-8 w-[700px] flex flex-wrap gap-4 justify-center">
+              <button *ngFor="let aud of audienceOptions"
+                (click)="toggleAudience(aud)"
+                [ngClass]="audience.includes(aud) ? 'bg-[#8D8FFF] text-white ring-2 ring-[#8D8FFF]' : 'bg-[#161B22] text-[#BFC5D1] border border-[#8D8FFF]'"
+                class="px-6 py-3 rounded-full font-medium transition-all select-none">
+                {{ aud }}
+              </button>
+            </div>
+            <button (click)="nextStep()" [disabled]="audience.length === 0" class="mt-8 bg-[#00C07F] px-8 py-4 rounded-lg text-white font-bold disabled:opacity-50">Continue →</button>
+            <div class="mt-4 text-[#BFC5D1]">3/4</div>
+          </section>
+
+          <section *ngIf="currentStep === 'feel'" class="flex flex-col items-center">
+            <h2 class="text-[48px] font-bold">How should your brand feel</h2>
+            <p class="text-[#BFC5D1] mt-2 text-center">This defines the mood and emotion behind your logo and color palette.</p>
+            <div class="mt-8 grid grid-cols-5 gap-6 w-full max-w-[1100px]">
+               <div (click)="selectBrandFeel('bohemian')"
+                [ngClass]="brandFeel === 'bohemian' ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl overflow-hidden transition-all bg-[#161B22] relative">
+                <img src="assets/images/landing-section/botanical.png" alt="Bohemian" class="w-full h-[140px] object-cover" />
+                <div class="h-[57px] flex items-center justify-center font-bold text-lg">Bohemian</div>
+                <div *ngIf="brandFeel === 'bohemian'" class="absolute top-2 right-2 bg-[#8D8FFF] rounded-full p-1">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M5 10.5l4 4 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div (click)="selectBrandFeel('industrial')"
+                [ngClass]="brandFeel === 'industrial' ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl overflow-hidden transition-all bg-[#161B22] relative">
+                <img src="assets/images/landing-section/desert-inc.png" alt="Industrial" class="w-full h-[140px] object-cover" />
+                <div class="h-[57px] flex items-center justify-center font-bold text-lg">Industrial</div>
+              </div>
+              <div (click)="selectBrandFeel('chic')"
+                [ngClass]="brandFeel === 'chic' ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl overflow-hidden transition-all bg-[#161B22] relative">
+                <div class="w-full h-[140px] bg-slate-400 flex items-center justify-center">CHIC PREVIEW</div>
+                <div class="h-[57px] flex items-center justify-center font-bold text-lg">Chic</div>
+              </div>
+              <div (click)="selectBrandFeel('coastal')"
+                [ngClass]="brandFeel === 'coastal' ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl overflow-hidden transition-all bg-[#161B22] relative">
+                <img src="assets/images/landing-section/samantha.png" alt="Coastal" class="w-full h-[140px] object-cover" />
+                <div class="h-[57px] flex items-center justify-center font-bold text-lg">Coastal</div>
+              </div>
+              <div (click)="selectBrandFeel('modern')"
+                [ngClass]="brandFeel === 'modern' ? 'ring-2 ring-[#8D8FFF] shadow-[0_0_20px_rgba(141,143,255,0.5)]' : 'ring-0'"
+                class="cursor-pointer rounded-2xl overflow-hidden transition-all bg-[#161B22] relative">
+                <img src="assets/images/landing-section/oasis.png" alt="Modern" class="w-full h-[140px] object-cover" />
+                <div class="h-[57px] flex items-center justify-center font-bold text-lg">Modern</div>
+              </div>
+            </div>
+            <button (click)="generateBrand()" [disabled]="!brandFeel" class="mt-12 bg-[#00C07F] px-8 py-4 rounded-lg text-white font-bold disabled:opacity-50 transition-all">Generate Brand Identity</button>
+            <div class="mt-4 text-[#BFC5D1]">4/4</div>
+          </section>
+       </div>
+    </ng-container>
+
+    <section *ngIf="currentStep === 'loading'" class="flex min-h-screen flex-col items-center justify-center bg-[#0D1117]">
+      <div class="mb-8 flex flex-col items-center">
+        <span class="block">
+          <img src="/images/icons/loading.png" alt="Loading" class="w-20 h-20 animate-spin" />
+        </span>
+      </div>
+      <h2 class="text-[32px] font-bold">Crafting your brand identity...</h2>
+      <ul class="mt-6 text-[#BFC5D1] text-lg space-y-2">
+        <li class="flex items-center gap-2"><span class="text-[#00C07F]">●</span>Analyzing your property</li>
+        <li class="flex items-center gap-2"><span class="text-[#00C07F]">●</span>Designing logo and color system</li>
+        <li class="flex items-center gap-2 opacity-50"><span class="text-[#8D8FFF]">●</span>Defining brand voice ...</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer *ngIf="currentStep !== 'loading'" class="fixed bottom-0 left-0 w-full flex justify-center py-6 opacity-90 z-40 bg-[#0D1117]/80 backdrop-blur-sm">
+    <div class="flex items-center gap-2">
+      <span class="text-[#BFC5D1] text-xs">Powered by</span>
+      <span class="text-white font-bold text-xs">TOURISMX</span>
+      <img src="assets/images/ministry-logo.svg" alt="Ministry of Tourism" class="h-6 ml-2" />
+    </div>
+  </footer>
+</main>
