@@ -1,0 +1,14 @@
+.font-ibm {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Inherit Global Design System from styles.scss */
+.business-input-container {
+  /* This will automatically pick up the glow and gradient border from your global styles */
+  max-width: 1039px;
+}
+
+select option {
+  background: #161B22;
+  color: white;
+}

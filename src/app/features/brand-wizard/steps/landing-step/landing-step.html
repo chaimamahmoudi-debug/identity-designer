@@ -1,0 +1,51 @@
+<div class="relative w-full overflow-visible">
+  
+  <section class="pt-[220px] flex flex-col items-center gap-[5px] relative z-10">
+    <div class="flex flex-col items-center text-center gap-12">
+      <h1 class="text-white text-[64px] font-bold leading-[1.1]">
+        Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your Accommodation
+      </h1>
+      <p class="text-[#BFC5D1] text-[20px] max-w-[700px]">
+        From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.
+      </p>
+    </div>
+
+    <div class="flex justify-center items-center gap-4 mt-6 relative z-20">
+      <div class="business-input-container w-[511px] h-16">
+        <input
+          type="text"
+          [ngModel]="wizard.businessName()"
+          (ngModelChange)="wizard.businessName.set($event)"
+          (keyup.enter)="start()"
+          placeholder="Enter your business name"
+        >
+      </div>
+      
+      <button 
+        (click)="start()" 
+        type="button"
+        class="h-16 px-8 bg-[#00C07F] hover:bg-opacity-90 active:scale-95 text-white font-bold rounded-lg flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer shadow-lg relative z-30"
+      >
+        Start your identity →
+      </button>
+    </div>
+  </section>
+
+  <section class="mt-[120px] w-[1248px] h-[314px] mb-[120px] mx-auto flex relative z-0">
+    <div class="absolute top-[59px] left-0 w-[195px] h-[197px] rounded-2xl bg-[#EEE6D866] overflow-hidden">
+      <img src="assets/images/landing-section/desert.png" alt="Desert" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute top-[22px] left-[211px] w-[194px] h-[271px] rounded-2xl overflow-hidden">
+      <img src="assets/images/landing-section/oasis.png" alt="Oasis" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute top-0 left-[421px] w-[406px] h-[314px] rounded-2xl overflow-hidden shadow-[0px_4px_30px_2px_rgba(141,143,255,0.5)]">
+      <img src="assets/images/landing-section/desert-inc.png" alt="Desert Inc" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute top-[22px] left-[843px] w-[194px] h-[271px] rounded-2xl overflow-hidden">
+      <img src="assets/images/landing-section/samantha.png" alt="Samantha" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute top-[59px] left-[1053px] w-[195px] h-[197px] rounded-2xl overflow-hidden">
+      <img src="assets/images/landing-section/botanical.png" alt="Botanical" class="w-full h-full object-cover">
+    </div>
+  </section>
+</div>

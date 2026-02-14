@@ -1,0 +1,37 @@
+.font-ibm {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Force layout height matching Figma */
+h2 {
+  margin: 0;
+  white-space: nowrap; /* Forces same line */
+}
+
+.business-input-container {
+  /* Match the full width of the top sections (1039px) */
+  max-width: 1039px;
+}
+
+/* Dropdown styling */
+select option {
+  background: #161b22;
+  color: white;
+}
+
+/* Responsive fixes */
+@media (max-width: 1024px) {
+  .flex-row {
+    flex-direction: column;
+    height: auto;
+  }
+  h2, p {
+    width: 100% !important;
+    text-align: center;
+  }
+  .items-end {
+    items-center: center !important;
+    width: 100%;
+    margin-top: 2rem;
+  }
+}

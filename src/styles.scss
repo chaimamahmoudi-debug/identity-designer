@@ -1,76 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@400&display=swap');
 
-$max-width: 1440px;
-
 :root {
-  --font-family-default: 'Inter', system-ui, sans-serif;
-  --font-family-arabic: 'Cairo', sans-serif;
-  
-  /* Brand Colors - CORRECTED FOR DARK THEME */
-  --bg-dark: #0d1117; // Primary background color
+  --bg-dark: #0d1117;
   --input-bg: #161b22;
-  --brand-green: #00c07f; // Vibrant green from Figma
   --brand-purple-glow: #8d8fff80;
-  --accent-blue-purple: #6A6BCC;
-  --text-muted: #BFC5D1;
-  
-  /* Overlays */
-  --overlay-top-right: #6A6BCC29;
-  --overlay-bottom-left: #8D8FFF26;
 }
 
 body {
-  font-family: var(--font-family-default);
-  background-color: var(--bg-dark); // Fixed: Removed light background
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
   color: white;
   @apply antialiased overflow-x-hidden;
   margin: 0;
+  /* Ensure the body itself doesn't trap events */
+  position: relative; 
 }
 
-/* Background Overlays (Glows) */
-.bg-overlay-top {
+/* FIX 1: Decorative Overlays
+   Aggressive reset to ensure they are physically behind everything.
+*/
+.bg-overlay-top, .bg-overlay-bottom {
   position: absolute;
-  width: 566px;
-  height: 566px;
-  top: -47px;
-  left: 1032px;
-  border-radius: 50%; // Based on your 16777200px spec
-  background: var(--overlay-top-right);
+  border-radius: 50%;
   filter: blur(200px);
-  z-index: 0;
-  pointer-events: none;
+  /* Use a negative z-index to force them behind the 'z-0' default layer */
+  z-index: -1; 
+  pointer-events: none !important; 
+  user-select: none;
+}
+
+.bg-overlay-top {
+  width: 566px; height: 566px;
+  top: -47px; left: 1032px;
+  background: #6A6BCC29;
 }
 
 .bg-overlay-bottom {
-  position: absolute;
-  width: 778px;
-  height: 778px;
-  top: 608px;
-  left: -293px;
-  border-radius: 50%;
-  background: var(--overlay-bottom-left);
-  filter: blur(200px);
-  z-index: 0;
-  pointer-events: none;
+  width: 778px; height: 778px;
+  top: 608px; left: -293px;
+  background: #8D8FFF26;
 }
 
-/* Input Glow & Border Integration */
+/* FIX 2: Input Container Stacking
+*/
 .business-input-container {
-  @apply relative rounded-[8px];
+  @apply relative rounded-[8px] flex items-center;
   background: var(--input-bg);
   box-shadow: 0px 4px 30px 2px var(--brand-purple-glow);
+  /* Establish a new stacking context */
+  isolation: isolate; 
+  z-index: 10;
+
+  input {
+    /* Explicitly set position and high z-index */
+    position: relative !important;
+    z-index: 20 !important; 
+    @apply w-full h-full bg-transparent text-white px-4 outline-none;
+    /* Ensure cursor is forced */
+    cursor: text; 
+  }
   
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 8px;
-    padding: 1px; // Border width
+    padding: 1px; 
+    /* Sits between the container background and the input */
+    z-index: 1; 
+    pointer-events: none;
     background: linear-gradient(90deg, 
       rgba(12, 16, 20, 0.9) 0%, 
       rgba(141, 143, 255, 0.63) 48.56%, 
@@ -81,4 +83,13 @@ body {
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
+}
+
+/* FIX 3: Global Button Reset 
+   Sometimes buttons lose their 'clickable' status if parents have weird z-indexes
+*/
+button {
+    position: relative;
+    z-index: 30;
+    cursor: pointer !important;
 }
