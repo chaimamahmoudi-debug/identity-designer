@@ -1,0 +1,45 @@
+<div class="flex flex-col w-full max-w-[1039px] mx-auto pt-[173px] pb-32 px-4 lg:px-0">
+  
+  <button (click)="wizard.back()" class="mb-[64px] w-10 h-10 flex items-center justify-center hover:opacity-70 transition-opacity">
+    <img src="assets/images/icons/arrow-left.png" alt="Back">
+  </button>
+
+  <div class="flex flex-row justify-between items-start w-full mb-[77px]">
+    <div class="flex flex-col gap-2">
+      <h2 class="text-[48px] font-bold leading-[64px] font-ibm text-white whitespace-nowrap w-[619px]">
+        How should your brand feel
+      </h2>
+      <p class="text-[#BFC5D1] text-[22px] leading-[32px] font-ibm whitespace-nowrap w-[695px]">
+        This defines the mood and emotion behind your logo and color palette.
+      </p>
+    </div>
+
+    <div class="flex flex-col items-end gap-[16px] w-[320px]">
+      <button 
+        (click)="generateIdentity()" 
+        class="flex items-center justify-center gap-[16px] w-[320px] h-[64px] bg-[#00BC7D] rounded-lg text-white font-bold transition-all hover:bg-opacity-90"
+      >
+        <span>Generate Brand Identity</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+           <path d="M12 3L14.5 9L21 11.5L14.5 14L12 21L9.5 14L3 11.5L9.5 9L12 3Z" fill="white"/>
+        </svg>
+      </button>
+      <span class="text-[#BFC5D1] text-[22px] font-ibm">4/4</span>
+    </div>
+  </div>
+
+ <div class="flex flex-row flex-wrap gap-[16px] w-full">
+  @for (style of wizard.brandFeelOptions; track style.name) {
+    <button 
+      (click)="wizard.brandFeel.set(style.name)"
+      [class.selected-style]="wizard.brandFeel() === style.name"
+      class="feel-card relative w-[195px] h-[254px] rounded-lg overflow-hidden transition-all duration-300"
+    >
+      <img [src]="style.img" [alt]="style.name" class="w-full h-full object-cover">
+      
+      <div class="absolute inset-0 card-gradient pointer-events-none"></div>
+      <span class="absolute bottom-4 left-4 text-white font-bold z-10">{{ style.name }}</span>
+    </button>
+  }
+</div>
+</div>

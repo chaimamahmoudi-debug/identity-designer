@@ -4,29 +4,32 @@
     <app-navbar class="fixed top-0 left-0 w-full z-50"></app-navbar>
   }
 
- @if (['location', 'type', 'audience', 'feel'].includes(wizard.currentStep())) {
-  <div class="fixed left-0 w-full h-[8px] z-[60] bg-[#D9D9D9]" style="top: 88px;">
-    <div class="h-full bg-[#00BC7D] transition-all duration-500" 
-         [style.width.%]="wizard.progress()"></div>
-  </div>
-}
+  @if (['location', 'type', 'audience', 'feel'].includes(wizard.currentStep())) {
+    <div class="fixed left-0 w-full h-[8px] z-[60] bg-[#D9D9D9]" style="top: 88px;">
+      <div class="h-full bg-[#00BC7D] transition-all duration-500" 
+           [style.width.%]="wizard.progress()"></div>
+    </div>
+  }
 
   @if (wizard.currentStep() !== 'loading') {
     <div class="bg-overlay-top absolute pointer-events-none z-0"></div>
     <div class="bg-overlay-bottom absolute pointer-events-none z-0"></div>
   }
 
-<div class="relative z-20 mx-auto max-w-[1440px] px-[104px]">    
+  <div class="relative z-20 mx-auto transition-all duration-500"
+       [class.max-w-[1440px]]="wizard.currentStep() !== 'result'"
+       [class.px-[104px]]="wizard.currentStep() !== 'result'"
+       [class.w-full]="wizard.currentStep() === 'result'"
+       [class.px-6]="wizard.currentStep() === 'result'">
+       
     @switch (wizard.currentStep()) {
- @case ('landing') {
-       <app-landing-step></app-landing-step>
-    }
-    @case ('location') {
-       <app-step-location></app-step-location>
-    }
-@case ('type') {
-  <app-step-accommodation></app-step-accommodation>
-}
+      @case ('landing') { <app-landing-step></app-landing-step> }
+      @case ('location') { <app-step-location></app-step-location> }
+      @case ('audience') { <app-step-audience></app-step-audience> }
+      @case ('type') { <app-step-accommodation></app-step-accommodation> }
+      @case ('feel') { <app-step-feel></app-step-feel> }
+      @case ('loading') { <app-step-loading></app-step-loading> }
+      @case ('result') { <app-step-result></app-step-result> }
       @default {
         <div class="pt-[200px] text-center text-white/50">
           Step: {{ wizard.currentStep() }} is being created...

@@ -5,16 +5,24 @@ import { StepAccommodationComponent } from '../../steps/step-accommodation.compo
 import { LandingStepComponent } from '../../steps/landing-step/landing-step';
 import { StepLocationComponent } from '../../steps/step-location/step-location';
 import { CommonModule } from '@angular/common';
+import { StepAudienceComponent } from '../../steps/step-audience.component.ts/step-audience.component.ts';
+import { StepFeelComponent } from '../../steps/step-feel.component.ts/step-feel.component.ts';
+import { StepLoadingComponent } from '../../steps/step-loading.component.ts/step-loading.component.ts';
+import { StepResultComponent } from '../../steps/step-result.component.html/step-result.component.html';
 
 @Component({
   selector: 'app-wizard-shell',
   standalone: true,
- imports: [
+  imports: [
     CommonModule,
     NavbarComponent,
     LandingStepComponent,
     StepLocationComponent,
-    StepAccommodationComponent
+    StepAccommodationComponent,
+    StepAudienceComponent,
+    StepFeelComponent,
+    StepLoadingComponent,
+    StepResultComponent
   ],
   templateUrl: './wizard-shell.html',
   styleUrl: './wizard-shell.scss'

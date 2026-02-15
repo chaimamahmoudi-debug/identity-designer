@@ -1,0 +1,29 @@
+<div class="flex flex-col items-center w-full min-h-[600px] justify-center">
+  <div class="flex flex-col items-center" style="width: 369.95px; height: 410px;">
+    
+    <div class="flex justify-center items-center" style="width: 356px; height: 207px; padding: 64px 124px 0 124px;">
+      <img src="assets\images\icons\loading.png" alt="Loading" style="width: 108px; height: 107.6px;" class="loading-icon">
+    </div>
+
+    <h2 class="text-[#F9FAFB] font-ibm text-[32px] leading-[48px] text-center mt-[31px]" style="width: 417px;">
+      Crafting your brand identity…
+    </h2>
+
+    <div class="flex flex-col gap-[12px] mt-[32px]" style="width: 358.95px;">
+      @for (step of loadingSteps; track step.label) {
+        <div class="flex items-center gap-[12px] h-[20px]">
+          <div class="w-[8px] h-[8px] rounded-full" 
+               [ngClass]="step.status === 'completed' ? 'bg-[#00BC7D]' : 'bg-[#323946] animate-pulse'">
+          </div>
+          <span class="text-[#BFC5D1] font-ibm text-[16px] leading-[20px]" 
+                [ngClass]="step.status === 'loading' ? 'opacity-50' : ''">
+            {{ step.label }}
+          </span>
+          @if (step.status === 'loading') {
+            <span class="text-[#BFC5D1] text-[16px]">...</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

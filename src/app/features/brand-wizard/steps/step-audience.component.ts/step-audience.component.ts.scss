@@ -1,0 +1,35 @@
+.font-ibm {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+// Added relative positioning to make sure the pseudo-element sits correctly
+.business-input-container {
+  position: relative;
+  @apply rounded-[8px] transition-all duration-300;
+  background: #161B22;
+  box-shadow: 0px 4px 30px 2px rgba(141, 143, 255, 0.5);
+
+  &::before {
+    content: "";
+    @apply absolute inset-0 rounded-[8px] pointer-events-none;
+    padding: 1px;
+    background: linear-gradient(90deg, 
+      rgba(12, 16, 20, 0.9) 0%, 
+      rgba(141, 143, 255, 0.63) 48.56%, 
+      rgba(12, 16, 20, 0.66) 96.63%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+.option-chip {
+  cursor: pointer;
+  &.selected-option {
+    background: #00BC7D !important; // Match the green brand color
+    border-color: #00BC7D;
+    color: white;
+  }
+}
