@@ -1,20 +1,43 @@
 nav {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100vw;
-	z-index: 50;
-	background: transparent;
-	display: flex;
-	justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  transition: all 0.3s ease-in-out;
+
+  // Class applied via TypeScript when scrolling
+  &.scrolled {
+    background: #0B1120; // Solid background color
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); // Optional: adds a nice frosted glass effect
+    height: 64px; // Slightly shrink on scroll for modern feel
+    
+    .navbar-inner {
+        height: 64px;
+    }
+  }
 }
 
 .navbar-inner {
-	width: 100%;
-	max-width: 1440px;
-	padding: 0 104px;
-	height: 72px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 16px;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: height 0.3s ease;
+
+  @media (min-width: 768px) {
+    padding: 0 104px;
+  }
+}
+
+.font-ibm {
+  font-family: 'IBM Plex Sans', sans-serif;
 }

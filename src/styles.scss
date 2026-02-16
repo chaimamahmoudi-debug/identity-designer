@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@400;600&display=swap');
 
 :root {
   --bg-dark: #0d1117;
@@ -10,12 +10,41 @@
   --brand-purple-glow: #8d8fff80;
 }
 
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Desktop - Lock scroll completely */
+/* Desktop - Lock scroll completely to match 1242px height screen */
+@media (min-width: 1024px) {
+  html, body {
+    overflow: hidden !important;
+    height: 100vh;
+  }
+  
+  /* Ensure the Angular root and wizard shell occupy full viewport */
+  app-root, app-wizard-shell, main {
+    height: 100vh;
+    overflow: hidden !important;
+  }
+}
+
+/* On Mobile/Tablet, allow scroll for full experience */
+@media (max-width: 1023px) {
+  html, body {
+    overflow-y: auto;
+    height: auto;
+  }
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-dark);
   color: white;
   @apply antialiased overflow-x-hidden;
-  margin: 0;
   /* Ensure the body itself doesn't trap events */
   position: relative; 
 }
@@ -35,13 +64,13 @@ body {
 
 .bg-overlay-top {
   width: 566px; height: 566px;
-  top: -47px; left: 1032px;
+  top: -100px; right: -100px;
   background: #6A6BCC29;
 }
 
 .bg-overlay-bottom {
   width: 778px; height: 778px;
-  top: 608px; left: -293px;
+  bottom: -200px; left: -200px;
   background: #8D8FFF26;
 }
 

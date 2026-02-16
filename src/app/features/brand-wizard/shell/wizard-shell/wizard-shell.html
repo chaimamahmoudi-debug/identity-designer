@@ -1,26 +1,28 @@
-<main class="relative min-h-screen w-full overflow-hidden bg-[#0D1117] font-sans text-white">
+<main class="relative min-h-screen w-full overflow-x-hidden bg-[#0D1117] font-sans text-white flex flex-col items-center">
   
-  @if (wizard.currentStep() !== 'loading') {
+  @if (wizard.currentStep() !== 'loading' && wizard.currentStep() !== 'result') {
     <app-navbar class="fixed top-0 left-0 w-full z-50"></app-navbar>
   }
 
   @if (['location', 'type', 'audience', 'feel'].includes(wizard.currentStep())) {
-    <div class="fixed left-0 w-full h-[8px] z-[60] bg-[#D9D9D9]" style="top: 88px;">
+    <div class="fixed left-0 w-full h-[8px] z-[60] bg-[#D9D9D9]" style="top: 72px;">
       <div class="h-full bg-[#00BC7D] transition-all duration-500" 
            [style.width.%]="wizard.progress()"></div>
     </div>
   }
 
-  @if (wizard.currentStep() !== 'loading') {
+  @if (wizard.currentStep() !== 'loading' && wizard.currentStep() !== 'result') {
     <div class="bg-overlay-top absolute pointer-events-none z-0"></div>
     <div class="bg-overlay-bottom absolute pointer-events-none z-0"></div>
   }
 
-  <div class="relative z-20 mx-auto transition-all duration-500"
-       [class.max-w-[1440px]]="wizard.currentStep() !== 'result'"
-       [class.px-[104px]]="wizard.currentStep() !== 'result'"
-       [class.w-full]="wizard.currentStep() === 'result'"
-       [class.px-6]="wizard.currentStep() === 'result'">
+  <div class="relative z-20 w-full transition-all duration-500"
+       [class.max-w-[440px]]="wizard.currentStep() !== 'result'"
+       [class.md:max-w-[1440px]]="wizard.currentStep() !== 'result'"
+       [class.px-4]="wizard.currentStep() !== 'result'"
+       [class.md:px-[104px]]="wizard.currentStep() !== 'result'"
+       [class.pt-[96px]]="wizard.currentStep() !== 'result' && wizard.currentStep() !== 'landing'"
+       [class.pb-[80px]]="wizard.currentStep() !== 'result'">
        
     @switch (wizard.currentStep()) {
       @case ('landing') { <app-landing-step></app-landing-step> }
@@ -38,11 +40,13 @@
     }
   </div>
 
-  @if (wizard.currentStep() !== 'loading') {
-    <footer class="fixed bottom-0 left-0 w-full flex justify-center py-6 opacity-90 z-40 bg-[#0D1117]/80 backdrop-blur-sm">
-      <div class="flex items-center gap-2">
-        <span class="text-[#BFC5D1] text-xs">Powered by</span>
-        <span class="text-white font-bold text-xs">TOURISMX</span>
+  @if (wizard.currentStep() !== 'loading' && wizard.currentStep() !== 'result') {
+    <footer class="fixed bottom-0 left-0 w-full h-[64px] flex justify-center items-center z-40 bg-[#1E2740]">
+      <div class="flex items-center gap-2 md:gap-3">
+        <span class="text-white text-xs md:text-sm">Powered by</span>
+        <span class="font-bold tracking-wide text-white">
+          TOURISM<span class="text-[#00BC7D]">X</span>
+        </span>
       </div>
     </footer>
   }

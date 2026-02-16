@@ -1,37 +1,84 @@
+/* IBM Font */
 .font-ibm {
   font-family: 'IBM Plex Sans', sans-serif;
 }
 
-/* Force layout height matching Figma */
+/* Reset heading properly (NO nowrap) */
 h2 {
   margin: 0;
-  white-space: nowrap; /* Forces same line */
+  line-height: 1.2;
 }
 
+/* Business container width aligned with design frame */
 .business-input-container {
-  /* Match the full width of the top sections (1039px) */
+  width: 100%;
   max-width: 1039px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* Dropdown styling */
+/* Dropdown styling (dark theme match) */
+select {
+  background-color: #161b22;
+  color: #ffffff;
+}
+
 select option {
-  background: #161b22;
-  color: white;
+  background-color: #161b22;
+  color: #ffffff;
 }
 
-/* Responsive fixes */
-@media (max-width: 1024px) {
-  .flex-row {
-    flex-direction: column;
-    height: auto;
+/* Smooth transitions */
+button {
+  transition: all 0.2s ease;
+}
+
+/* Improve visual balance on large screens */
+@media (min-width: 1440px) {
+  .business-input-container {
+    transform: translateY(-10px); /* subtle vertical optical alignment */
   }
-  h2, p {
-    width: 100% !important;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 1024px) {
+
+  .business-input-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  h2 {
+    font-size: 36px;
+    line-height: 48px;
     text-align: center;
   }
-  .items-end {
-    items-center: center !important;
+
+  p {
+    text-align: center;
+  }
+
+  .action-container {
     width: 100%;
+    align-items: center !important;
     margin-top: 2rem;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+
+  h2 {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  button {
+    width: 100%;
   }
 }

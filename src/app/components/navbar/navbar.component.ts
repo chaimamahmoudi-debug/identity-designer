@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../core/services/i18n.service';
 
@@ -14,5 +14,11 @@ export class NavbarComponent {
   protected readonly i18n = inject(I18nService);
   userName = 'Saud Al Qahtani';
   // Use the actual image path from your assets
-  userAvatar = 'https://i.ibb.co/vzPRm9S/saud.png'; 
+  isScrolled = signal(false);
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    // Becomes solid after scrolling 20px
+    this.isScrolled.set(window.scrollY > 20);
+  }
 }

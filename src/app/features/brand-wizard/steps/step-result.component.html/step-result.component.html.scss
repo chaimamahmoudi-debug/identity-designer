@@ -1,13 +1,30 @@
 .font-ibm { font-family: 'IBM Plex Sans', sans-serif; }
 
+/* DESIGN CONTROL BUTTONS */
 .control-btn {
   @apply h-[38px] bg-[#141B2C] border border-[#323946] rounded-md text-white text-xs 
          transition-all duration-200 hover:border-[#8D8FFF] active:scale-95;
 }
 
+/* STATIONARY SUITE BUTTONS */
+.stationary-btn-active {
+  @apply flex items-center justify-center rounded-lg font-medium text-sm text-black transition-all whitespace-nowrap flex-shrink-0;
+  width: 156px;
+  height: 32px;
+  background-color: #E7EBF0;
+  padding: 8px 16px;
+}
+
+.stationary-btn-default {
+  @apply flex items-center justify-center rounded-lg font-normal text-sm text-[#BFC5D1] hover:text-white transition-all whitespace-nowrap flex-shrink-0;
+  width: 156px;
+  height: 32px;
+  padding: 8px 16px;
+}
+
 textarea { resize: none; }
 
-// Custom scrollbar for RIGHT panel
+/* CUSTOM SCROLLBARS */
 .custom-scrollbar {
   &::-webkit-scrollbar { width: 6px; }
   &::-webkit-scrollbar-track { background: transparent; }
@@ -16,6 +33,12 @@ textarea { resize: none; }
     border-radius: 10px; 
     &:hover { background: rgba(255, 255, 255, 0.2); }
   }
+}
+
+.custom-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
 .animate-fade-in {
@@ -30,7 +53,7 @@ textarea { resize: none; }
 :host {
   display: block;
   height: 100vh;
-  overflow: hidden; // Lock body scroll
+  overflow: hidden;
   background:
     radial-gradient(800px circle at 80% 0%, rgba(106,107,204,0.25), transparent 60%),
     radial-gradient(600px circle at 10% 90%, rgba(141,143,255,0.20), transparent 60%),

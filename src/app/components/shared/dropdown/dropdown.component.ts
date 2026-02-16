@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy, input, forwardRef, signal, computed } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 export interface DropdownOption {
   value: string;
@@ -10,63 +11,108 @@ export interface DropdownOption {
 @Component({
   selector: 'app-dropdown',
   standalone: true,
+  imports: [CommonModule],
   template: `
-    <div class="w-full">
-      @if (label()) {
-        <label [for]="dropdownId()" class="block text-sm font-medium text-gray-700 mb-1">
-          {{ label() }}
-          @if (required()) {
-            <span class="text-red-500">*</span>
-          }
-        </label>
-      }
-      
+    <div class="w-full max-w-[1038px]">
       <div class="relative">
+        <!-- Input Trigger: 1038px x 80px -->
         <button
           type="button"
           [id]="dropdownId()"
           [disabled]="disabled()"
           (click)="toggleOpen()"
-          (blur)="onBlur()"
-          [class]="selectClasses()"
           [attr.aria-expanded]="isOpen()"
           aria-haspopup="listbox"
+          class="business-input-container w-full h-20 flex items-center justify-between px-8 font-ibm transition-all"
+          [class.ring-2]="isOpen()"
+          [class.ring-[#8D8FFF]]="isOpen()"
         >
-          <span [class]="value() ? 'text-gray-900' : 'text-gray-400'">
+          <span [class]="value() ? 'text-white text-[18px]' : 'text-[#4B5563] text-[18px]'">
             {{ selectedLabel() || placeholder() }}
           </span>
-          <svg class="w-5 h-5 text-gray-400 transition-transform" [class.rotate-180]="isOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          <svg 
+            class="text-[#8D8FFF] transition-transform pointer-events-none" 
+            [class.rotate-180]="isOpen()" 
+            width="24" 
+            height="24" 
+            fill="none" 
+            viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
           </svg>
         </button>
 
+        <!-- Dropdown Overlay: 1042px x 475px, positioned 81px from input -->
         @if (isOpen()) {
-          <div class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-auto">
-            @for (option of options(); track option.value) {
-              <button
-                type="button"
-                (click)="selectOption(option)"
-                [disabled]="option.disabled"
-                class="w-full px-4 py-2 text-start hover:bg-gray-50 focus:bg-gray-50 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                [class.bg-primary-50]="value() === option.value"
-                [class.text-primary-600]="value() === option.value"
-              >
-                {{ option.label }}
-              </button>
-            }
+          <div class="absolute z-50 w-[calc(100%+4px)] -left-[2px] bg-[#0F172A] border border-[#323946] rounded-lg shadow-[0px_8px_32px_0px_#0000005E] backdrop-blur-md overflow-hidden"
+               style="top: 81px; max-height: 475px;">
+            <div class="overflow-y-auto max-h-[475px] custom-scrollbar">
+              @for (option of options(); track option.value) {
+                <button
+                  type="button"
+                  (click)="selectOption(option)"
+                  [disabled]="option.disabled"
+                  class="w-full h-16 px-8 py-4 text-white text-[18px] font-ibm text-left 
+                         border-b border-[#323946] last:border-b-0
+                         flex items-center justify-between
+                         hover:bg-[#1E293B] focus:bg-[#1E293B] focus:outline-none
+                         disabled:opacity-30 disabled:cursor-not-allowed 
+                         transition-all duration-200"
+                  [class.bg-[#1E293B]]="value() === option.value"
+                  [class.text-[#8D8FFF]]="value() === option.value"
+                >
+                  <span>{{ option.label }}</span>
+                  @if (value() === option.value) {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  } @else {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M9 5L16 12L9 19" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  }
+                </button>
+              }
+            </div>
           </div>
         }
       </div>
 
       @if (error()) {
-        <p class="mt-1 text-sm text-red-600">{{ error() }}</p>
+        <p class="mt-2 text-sm text-red-400 font-ibm">{{ error() }}</p>
       }
       
       @if (hint() && !error()) {
-        <p class="mt-1 text-sm text-gray-500">{{ hint() }}</p>
+        <p class="mt-2 text-sm text-[#BFC5D1] font-ibm">{{ hint() }}</p>
       }
     </div>
   `,
+  styles: [`
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #323946 transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #323946;
+      border-radius: 3px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background-color: #4B5563;
+    }
+
+    .font-ibm {
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+  `],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -79,9 +125,7 @@ export interface DropdownOption {
 export class DropdownComponent implements ControlValueAccessor {
   readonly dropdownId = input.required<string>();
   readonly options = input.required<DropdownOption[]>();
-  readonly label = input<string>('');
   readonly placeholder = input('Select an option');
-  readonly required = input(false);
   readonly disabled = input(false);
   readonly error = input<string>('');
   readonly hint = input<string>('');
@@ -97,16 +141,6 @@ export class DropdownComponent implements ControlValueAccessor {
   private onChange: (value: string) => void = () => {};
   private onTouched: () => void = () => {};
 
-  protected selectClasses(): string {
-    const base = 'flex items-center justify-between w-full rounded-lg border px-4 py-3 text-start transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0';
-    const state = this.error() 
-      ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
-      : 'border-gray-300 focus:ring-primary-500 focus:border-primary-500';
-    const disabledState = this.disabled() ? 'bg-gray-100 cursor-not-allowed' : 'bg-white cursor-pointer';
-    
-    return `${base} ${state} ${disabledState}`;
-  }
-
   protected toggleOpen(): void {
     if (!this.disabled()) {
       this.isOpen.update(v => !v);
@@ -119,14 +153,6 @@ export class DropdownComponent implements ControlValueAccessor {
       this.onChange(option.value);
       this.isOpen.set(false);
     }
-  }
-
-  protected onBlur(): void {
-    // Delay to allow click on option
-    setTimeout(() => {
-      this.isOpen.set(false);
-      this.onTouched();
-    }, 150);
   }
 
   // ControlValueAccessor implementation
