@@ -28,4 +28,5 @@ export class LandingStepComponent {
       this.router.navigate(['/brand-wizard']); 
     }
   }
+  
 }

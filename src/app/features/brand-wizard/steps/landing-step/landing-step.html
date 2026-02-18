@@ -1,51 +1,58 @@
-<div class="relative w-full overflow-hidden">
+<div class="relative w-full h-full flex flex-col items-center">
   
-  <section class="pt-[104px] flex flex-col items-center justify-center relative z-10 px-4">
-    <div class="flex flex-col items-center text-center gap-6">
-      <h1 class="text-white text-[48px] font-semibold leading-[1.0] max-w-[714px] font-ibm">
-        Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your<br class="hidden lg:block" />Accommodation
-      </h1>
-      <p class="text-[#BFC5D1] text-[14px] leading-[23px] max-w-[482px] font-ibm">
-        From Asir to AlUla: Your accommodation brand in minutes, logo, colors,<br class="hidden lg:block" />kit.
-      </p>
-    </div>
+  <section class="absolute top-[80px] w-full flex flex-col items-center text-center z-40">
+    <h1 class="text-white text-[48px] font-semibold leading-[56px] max-w-[714px] font-ibm">
+      Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your Accommodation
+    </h1>
+    <p class="text-[#BFC5D1] text-[16px] mt-4 leading-relaxed max-w-[482px] font-ibm">
+      From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.
+    </p>
 
-    <div class="flex flex-col md:flex-row justify-center items-center gap-3 mt-8 relative z-20 w-full">
-      <div class="business-input-container w-[380px] h-12">
-        <input
-          type="text"
-          [ngModel]="wizard.businessName()"
-          (ngModelChange)="wizard.businessName.set($event)"
-          (keyup.enter)="start()"
-          placeholder="Enter your business name"
-        >
+    <div class="flex flex-row justify-center items-center gap-[10px] mt-8 w-full max-w-[600px]">
+      <div class="business-input-container w-[380px] h-[52px] bg-[#161B22] rounded-lg">
+        <input type="text" [ngModel]="wizard.businessName()" (ngModelChange)="wizard.businessName.set($event)" 
+               placeholder="Enter your business name" class="font-ibm bg-transparent w-full h-full px-4 text-white outline-none">
       </div>
-      
-      <button (click)="start()" type="button" class="h-12 px-8 bg-[#00C07F] hover:bg-opacity-90 text-white font-bold rounded-lg flex items-center justify-center gap-2 shadow-lg">
+      <button (click)="start()" class="h-[52px] px-8 bg-[#00C07F] text-white font-bold rounded-lg whitespace-nowrap active:scale-95 transition-all">
         Start your identity →
       </button>
     </div>
   </section>
 
-  <section class="hidden lg:block relative w-full h-[500px] mt-[100px] max-w-[1440px] mx-auto overflow-visible">
+  <section class="hidden lg:block absolute inset-0 pointer-events-none">
     
-    <div class="absolute top-[167px] left-[220px] w-[363px] h-[246px] rounded-2xl bg-[#1B243999] border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-10">
-      <img src="assets/images/landing-section/typography.png" class="w-full h-auto opacity-100">
+    <div class="absolute top-[520px] left-[220px] w-[363px] h-[246px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-20">
+       <span class="text-[#BFC5D1] text-[10px] uppercase tracking-widest flex items-center gap-2 mb-4">
+         <span class="w-[2px] h-3 bg-[#00BC7D]"></span> TYPOGRAPHY
+       </span>
+       <div class="w-full h-[141px] bg-[#2A3447] rounded-[14px] p-6 flex flex-col justify-center">
+         <div class="text-[54px] font-serif text-[#A4A6FF] leading-none">Aa</div>
+         <div class="mt-2">
+           <p class="text-white/60 text-[14px]">Crimson Pro</p>
+           <p class="text-white/40 text-[12px]">Primary Heading</p>
+         </div>
+       </div>
     </div>
 
-    <div class="absolute top-[69px] left-[561px] w-[604px] h-[705px] opacity-30 border border-transparent glass-stroke-border rotate-[-90deg]"></div>
-
-    <div class="absolute top-[118px] left-[486px] w-[467px] h-[379px] rounded-2xl bg-[#1B2439] border border-[#8D8FFF33] overflow-hidden z-20">
-      <div class="absolute top-[-20px] left-[290px] w-[273px] h-[52px] rounded-full shadow-[0px_4px_30px_2px_#8D8FFF80] bg-[#8D8FFF] flex items-center justify-center text-white font-bold z-30">
+    <div class="absolute top-[480px] left-[486px] w-[467px] h-[379px] rounded-[16px] bg-[#1B2439CC] backdrop-blur-xl border border-[#8D8FFF33] z-10 flex items-center justify-center">
+      <div class="absolute -top-[20px] right-[-40px] w-[273px] h-[52px] rounded-full bg-[#8D8FFF] shadow-[0px_4px_30px_2px_#8D8FFF80] flex items-center justify-center text-white font-bold text-[16px]">
         Create my hotel brand
       </div>
-      
-      <img src="assets/images/landing-section/oasis-new.png" class="absolute top-[79px] left-[168px] w-[130px] h-[237px] border border-[#00BC7D] shadow-[0px_4px_30px_2px_#8D8FFF80]">
+      <img src="assets/images/landing-section/oasis-new.png" class="w-[130px] h-[237px] object-contain">
     </div>
 
-    <div class="absolute top-[317px] left-[893px] w-[300px] h-[160px] rounded-2xl bg-[#1B243999] border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-30">
-      <img src="assets/images/landing-section/color-palette.png" class="w-full h-auto">
+    <div class="absolute top-[680px] left-[893px] w-[300px] h-[160px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-30">
+        <span class="text-[#BFC5D1] text-[10px] uppercase tracking-widest flex items-center gap-2 mb-6">
+            <span class="w-[2px] h-3 bg-[#8D8FFF]"></span> COLOR PALETTE
+        </span>
+        <div class="flex gap-[24px]">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#00BC7D]"></div>
+            <div class="w-[38px] h-[38px] rounded-full bg-[#A87FE6]"></div>
+            <div class="w-[38px] h-[38px] rounded-full bg-[#7F81E6]"></div>
+            <div class="w-[38px] h-[38px] rounded-full bg-[#A4A6FF]"></div>
+        </div>
     </div>
 
+    <div class="absolute left-[561px] top-[350px] w-[604px] h-[705px] opacity-20 glass-stroke-border rotate-[-90deg] z-0"></div>
   </section>
 </div>

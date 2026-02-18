@@ -1,15 +1,41 @@
-.font-ibm { font-family: 'IBM Plex Sans', sans-serif; }
+/* Global Viewport Lock */
+@media (min-width: 1024px) {
+  main {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden !important; /* Forces no-scroll at 100% zoom */
+    background: #141B2C;
+    display: flex;
+    flex-direction: column;
+  }
 
-.glass-stroke-border {
-  border-image-source: linear-gradient(90deg, rgba(12, 16, 20, 0.9) 0%, rgba(141, 143, 255, 0.63) 48.56%, rgba(12, 16, 20, 0.66) 96.63%);
-  border-image-slice: 1;
+  /* Main content area restricted to screen height */
+  .relative.z-20 {
+    flex: 1;
+    height: calc(100vh - 136px); /* Total height minus Nav and Footer */
+    margin-top: 72px;
+    position: relative;
+    overflow: hidden; 
+  }
 }
 
-// Global no-scroll fix for landing
-@media (min-width: 1024px) {
-  :host {
-    display: block;
-    height: calc(100vh - 136px);
-    overflow: hidden;
-  }
+/* Background Overlays */
+.bg-overlay-top {
+  width: 566px; height: 566px;
+  top: -47px; left: 1032px;
+  border-radius: 50%;
+  background: #6A6BCC29; 
+  filter: blur(200px);
+  position: absolute;
+  z-index: 0;
+}
+
+.bg-overlay-bottom {
+  width: 778px; height: 778px;
+  top: 608px; left: -293px;
+  border-radius: 50%;
+  background: #8D8FFF26;
+  filter: blur(200px);
+  position: absolute;
+  z-index: 0;
 }

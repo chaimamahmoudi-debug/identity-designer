@@ -1,0 +1,27 @@
+:host { display: block; }
+
+.font-ibm { font-family: 'IBM Plex Sans', sans-serif; }
+
+.custom-content-scroll {
+  scrollbar-width: none; // Match Figma clean look
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Background Graduation Effects */
+.bg-overlay-top {
+  width: 566px; height: 566px; top: -47px; left: 1032px;
+  border-radius: 50%; background: #6A6BCC29; filter: blur(200px);
+}
+.bg-overlay-bottom {
+  width: 778px; height: 778px; top: 608px; left: -293px;
+  border-radius: 50%; background: #8D8FFF26; filter: blur(200px);
+}
+
+@media (min-width: 1024px) {
+  // Allow the main container to handle the strict 100vh constraint
+  .flex-1 {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+}
