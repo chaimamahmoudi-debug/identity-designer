@@ -1,0 +1,15 @@
+.font-ibm { font-family: 'IBM Plex Sans', sans-serif; }
+
+.glass-stroke-border {
+  border-image-source: linear-gradient(90deg, rgba(12, 16, 20, 0.9) 0%, rgba(141, 143, 255, 0.63) 48.56%, rgba(12, 16, 20, 0.66) 96.63%);
+  border-image-slice: 1;
+}
+
+// Global no-scroll fix for landing
+@media (min-width: 1024px) {
+  :host {
+    display: block;
+    height: calc(100vh - 136px);
+    overflow: hidden;
+  }
+}

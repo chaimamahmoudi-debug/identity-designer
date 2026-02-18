@@ -44,8 +44,9 @@ export interface DropdownOption {
         <!-- Dropdown Overlay: 1042px x 475px, positioned 81px from input -->
         @if (isOpen()) {
           <div class="absolute z-50 w-[calc(100%+4px)] -left-[2px] bg-[#0F172A] border border-[#323946] rounded-lg shadow-[0px_8px_32px_0px_#0000005E] backdrop-blur-md overflow-hidden"
-               style="top: 81px; max-height: 475px;">
-            <div class="overflow-y-auto max-h-[475px] custom-scrollbar">
+     style="top: 81px; max-height: 400px;">
+    
+    <div class="overflow-y-scroll max-h-[400px] custom-scrollbar">
               @for (option of options(); track option.value) {
                 <button
                   type="button"

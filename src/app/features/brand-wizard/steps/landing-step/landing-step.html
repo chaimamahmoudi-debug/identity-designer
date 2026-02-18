@@ -1,77 +1,51 @@
-<div class="relative w-full overflow-visible">
+<div class="relative w-full overflow-hidden">
   
-  <section class="pt-[50px] md:pt-[70px] lg:pt-[104px] min-h-[358px] md:min-h-auto flex flex-col items-center justify-center gap-[5px] relative z-10 px-4">
-    <div class="flex flex-col items-center text-center gap-3 md:gap-6 lg:gap-6">
-      <h1 class="text-white text-3xl md:text-5xl lg:text-[48px] font-semibold leading-[1.0] max-w-[90%] md:max-w-none lg:max-w-[714px]" style="font-family: 'IBM Plex Sans', sans-serif;">
+  <section class="pt-[104px] flex flex-col items-center justify-center relative z-10 px-4">
+    <div class="flex flex-col items-center text-center gap-6">
+      <h1 class="text-white text-[48px] font-semibold leading-[1.0] max-w-[714px] font-ibm">
         Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your<br class="hidden lg:block" />Accommodation
       </h1>
-      <p class="text-[#BFC5D1] text-sm md:text-lg lg:text-[14px] leading-[1.6] lg:leading-[23px] max-w-[90%] md:max-w-[700px] lg:max-w-[482px]" style="font-family: 'IBM Plex Sans', sans-serif;">
+      <p class="text-[#BFC5D1] text-[14px] leading-[23px] max-w-[482px] font-ibm">
         From Asir to AlUla: Your accommodation brand in minutes, logo, colors,<br class="hidden lg:block" />kit.
       </p>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-center items-stretch md:items-center gap-2 md:gap-3 mt-2 relative z-20 w-full max-w-[90%] md:max-w-none">
-      <div class="business-input-container w-full md:w-[380px] h-11 md:h-12">
+    <div class="flex flex-col md:flex-row justify-center items-center gap-3 mt-8 relative z-20 w-full">
+      <div class="business-input-container w-[380px] h-12">
         <input
           type="text"
           [ngModel]="wizard.businessName()"
           (ngModelChange)="wizard.businessName.set($event)"
           (keyup.enter)="start()"
           placeholder="Enter your business name"
-          class="text-sm md:text-base"
         >
       </div>
       
-      <button 
-        (click)="start()" 
-        type="button"
-        class="h-11 md:h-12 px-6 md:px-8 bg-[#00C07F] hover:bg-opacity-90 active:scale-95 text-white font-bold text-sm md:text-base rounded-lg flex items-center justify-center gap-2 transition-all whitespace-nowrap cursor-pointer shadow-lg relative z-30"
-      >
+      <button (click)="start()" type="button" class="h-12 px-8 bg-[#00C07F] hover:bg-opacity-90 text-white font-bold rounded-lg flex items-center justify-center gap-2 shadow-lg">
         Start your identity →
       </button>
     </div>
   </section>
 
-  <!-- Image Gallery Section - Hide on mobile, show on desktop -->
-  <section class="hidden md:flex lg:mt-[60px] mb-40 w-full max-w-[929px] h-[233px] lg:h-[233px] mx-auto relative z-0 px-4">
-    <div class="absolute top-[30px] lg:top-[44px] left-0 w-[89px] lg:w-[145px] h-[89px] lg:h-[147px] rounded-2xl bg-[#EEE6D866] overflow-hidden">
-      <img src="assets/images/landing-section/desert.png" alt="Desert" class="w-full h-full object-cover">
+  <section class="hidden lg:block relative w-full h-[500px] mt-[100px] max-w-[1440px] mx-auto overflow-visible">
+    
+    <div class="absolute top-[167px] left-[220px] w-[363px] h-[246px] rounded-2xl bg-[#1B243999] border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-10">
+      <img src="assets/images/landing-section/typography.png" class="w-full h-auto opacity-100">
     </div>
-    <div class="absolute top-[14px] lg:top-[17px] left-[97px] lg:left-[157px] w-[89px] lg:w-[144px] h-[127px] lg:h-[201px] rounded-2xl overflow-hidden">
-      <img src="assets/images/landing-section/oasis.png" alt="Oasis" class="w-full h-full object-cover">
-    </div>
-    <div class="absolute top-0 left-[193px] lg:left-[313px] w-[186px] lg:w-[302px] h-[149px] lg:h-[233px] rounded-2xl overflow-hidden shadow-[0px_4px_30px_2px_rgba(141,143,255,0.5)]">
-      <img src="assets/images/landing-section/desert-inc.png" alt="Desert Inc" class="w-full h-full object-cover">
-    </div>
-    <div class="absolute top-[14px] lg:top-[17px] left-[387px] lg:left-[627px] w-[89px] lg:w-[144px] h-[127px] lg:h-[201px] rounded-2xl overflow-hidden">
-      <img src="assets/images/landing-section/samantha.png" alt="Samantha" class="w-full h-full object-cover">
-    </div>
-    <div class="absolute top-[30px] lg:top-[44px] left-[483px] lg:left-[784px] w-[89px] lg:w-[145px] h-[89px] lg:h-[147px] rounded-2xl overflow-hidden">
-      <img src="assets/images/landing-section/botanical.png" alt="Botanical" class="w-full h-full object-cover">
-    </div>
-  </section>
 
-  <!-- Mobile Gallery - Figma-spec flex grid on mobile -->
-  <section class="md:hidden mt-[168px] mb-12 px-4">
-    <div class="flex flex-wrap gap-4">
-      <!-- Row 1 -->
-      <div class="w-[252px] h-[204px] rounded-2xl overflow-hidden">
-        <img src="assets/images/landing-section/desert-inc.png" alt="Desert Inc" class="w-full h-full object-cover">
-      </div>
-      <div class="w-[140px] h-[204px] rounded-2xl overflow-hidden">
-        <img src="assets/images/landing-section/samantha.png" alt="Samantha" class="w-full h-full object-cover">
+    <div class="absolute top-[69px] left-[561px] w-[604px] h-[705px] opacity-30 border border-transparent glass-stroke-border rotate-[-90deg]"></div>
+
+    <div class="absolute top-[118px] left-[486px] w-[467px] h-[379px] rounded-2xl bg-[#1B2439] border border-[#8D8FFF33] overflow-hidden z-20">
+      <div class="absolute top-[-20px] left-[290px] w-[273px] h-[52px] rounded-full shadow-[0px_4px_30px_2px_#8D8FFF80] bg-[#8D8FFF] flex items-center justify-center text-white font-bold z-30">
+        Create my hotel brand
       </div>
       
-      <!-- Row 2 -->
-      <div class="w-[102px] h-[174px] rounded-2xl overflow-hidden">
-        <img src="assets/images/landing-section/desert.png" alt="Desert" class="w-full h-full object-cover">
-      </div>
-      <div class="w-[134px] h-[174px] rounded-2xl overflow-hidden">
-        <img src="assets/images/landing-section/oasis.png" alt="Oasis" class="w-full h-full object-cover">
-      </div>
-      <div class="w-[140px] h-[174px] rounded-2xl overflow-hidden">
-        <img src="assets/images/landing-section/botanical.png" alt="Botanical" class="w-full h-full object-cover">
-      </div>
+      <img src="assets/images/landing-section/oasis-new.png" class="absolute top-[79px] left-[168px] w-[130px] h-[237px] border border-[#00BC7D] shadow-[0px_4px_30px_2px_#8D8FFF80]">
     </div>
+
+    <div class="absolute top-[317px] left-[893px] w-[300px] h-[160px] rounded-2xl bg-[#1B243999] border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-30">
+      <img src="assets/images/landing-section/color-palette.png" class="w-full h-auto">
+    </div>
+
   </section>
 </div>

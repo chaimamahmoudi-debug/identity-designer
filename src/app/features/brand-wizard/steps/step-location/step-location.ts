@@ -2,7 +2,7 @@ import { Component, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BrandWizardService } from '../../../../brand-wizard/services/brand-wizard.service';
-import { DropdownComponent, DropdownOption } from '../../../../components/shared/dropdown/dropdown.component';
+import { DropdownComponent, DropdownOption } from '../../../../components/shared';
 
 @Component({
   selector: 'app-step-location',
