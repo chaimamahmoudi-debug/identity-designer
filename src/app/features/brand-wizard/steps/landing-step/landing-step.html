@@ -1,14 +1,14 @@
-<div class="relative w-full h-full flex flex-col items-center">
+<div class=" w-full h-full flex flex-col items-center overflow-hidden">
   
-  <section class="absolute top-[80px] w-full flex flex-col items-center text-center z-40">
-    <h1 class="text-white text-[48px] font-semibold leading-[56px] max-w-[714px] font-ibm">
+  <section class="flex flex-col items-center text-center pt-20">
+    <h1 class="text-white font-semibold font-ibm text-[64px] leading-[100%] max-w-[959px]">
       Craft a <span class="text-[#8D8FFF]">Signature Brand</span> for Your Accommodation
     </h1>
-    <p class="text-[#BFC5D1] text-[16px] mt-4 leading-relaxed max-w-[482px] font-ibm">
+    <p class="text-[#BFC5D1] text-[20px] leading-[32px] mt-4 max-w-[647px] font-ibm">
       From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.
     </p>
 
-    <div class="flex flex-row justify-center items-center gap-[10px] mt-8 w-full max-w-[600px]">
+    <div class="flex flex-row justify-center items-center gap-[16px] mt-8 w-full max-w-[1248px] px-[377px]">
       <div class="business-input-container w-[380px] h-[52px] bg-[#161B22] rounded-lg">
         <input type="text" [ngModel]="wizard.businessName()" (ngModelChange)="wizard.businessName.set($event)" 
                placeholder="Enter your business name" class="font-ibm bg-transparent w-full h-full px-4 text-white outline-none">
@@ -19,9 +19,18 @@
     </div>
   </section>
 
-  <section class="hidden lg:block absolute inset-0 pointer-events-none">
+  <section class="hidden lg:block absolute inset-0 pointer-events-none z-0">
     
-    <div class="absolute top-[520px] left-[220px] w-[363px] h-[246px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-20">
+    <!-- Background overlays with center-anchor positioning -->
+    <div class="absolute left-1/2 ml-[312px] bg-overlay-top"></div>
+    <div class="absolute left-1/2 ml-[-312px] bg-overlay-bottom"></div>
+
+    <!-- Glass stroke: 561 - 720 = -159px -->
+    <img src="assets/images/landing-section/glass-stroke.png" 
+         class="absolute top-[349px] left-1/2 ml-[-159px] w-[705px] h-[705px] object-contain opacity-60 z-0 rotate-[-90deg]">
+
+    <!-- Typography card: 220 - 720 = -500px -->
+    <div class="absolute top-[497px] left-1/2 ml-[-500px] w-[363px] h-[246px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-20">
        <span class="text-[#BFC5D1] text-[10px] uppercase tracking-widest flex items-center gap-2 mb-4">
          <span class="w-[2px] h-3 bg-[#00BC7D]"></span> TYPOGRAPHY
        </span>
@@ -34,14 +43,16 @@
        </div>
     </div>
 
-    <div class="absolute top-[480px] left-[486px] w-[467px] h-[379px] rounded-[16px] bg-[#1B2439CC] backdrop-blur-xl border border-[#8D8FFF33] z-10 flex items-center justify-center">
+    <!-- Logo card: 486 - 720 = -234px -->
+    <div class="absolute top-[448px] left-1/2 ml-[-234px] w-[467px] h-[379px] rounded-[16px] bg-[#1B2439CC] backdrop-blur-xl border border-[#8D8FFF33] z-10 flex items-center justify-center">
       <div class="absolute -top-[20px] right-[-40px] w-[273px] h-[52px] rounded-full bg-[#8D8FFF] shadow-[0px_4px_30px_2px_#8D8FFF80] flex items-center justify-center text-white font-bold text-[16px]">
         Create my hotel brand
       </div>
       <img src="assets/images/landing-section/oasis-new.png" class="w-[130px] h-[237px] object-contain">
     </div>
 
-    <div class="absolute top-[680px] left-[893px] w-[300px] h-[160px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-30">
+    <!-- Color palette card: 893 - 720 = 173px -->
+    <div class="absolute top-[647px] left-1/2 ml-[173px] w-[300px] h-[160px] rounded-[16px] bg-[#1B243999] backdrop-blur-md border-t border-[#8D8FFF33] shadow-[0px_4px_30px_2px_#8D8FFF80] p-[33px] z-30">
         <span class="text-[#BFC5D1] text-[10px] uppercase tracking-widest flex items-center gap-2 mb-6">
             <span class="w-[2px] h-3 bg-[#8D8FFF]"></span> COLOR PALETTE
         </span>
@@ -52,7 +63,5 @@
             <div class="w-[38px] h-[38px] rounded-full bg-[#A4A6FF]"></div>
         </div>
     </div>
-
-    <div class="absolute left-[561px] top-[350px] w-[604px] h-[705px] opacity-20 glass-stroke-border rotate-[-90deg] z-0"></div>
   </section>
 </div>

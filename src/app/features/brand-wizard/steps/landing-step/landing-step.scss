@@ -1,41 +1,35 @@
-/* Global Viewport Lock */
-@media (min-width: 1024px) {
-  main {
-    height: 100vh;
-    max-height: 100vh;
-    overflow: hidden !important; /* Forces no-scroll at 100% zoom */
-    background: #141B2C;
-    display: flex;
-    flex-direction: column;
-  }
+/* background: #141B2C should be on the layout level */
 
-  /* Main content area restricted to screen height */
-  .relative.z-20 {
-    flex: 1;
-    height: calc(100vh - 136px); /* Total height minus Nav and Footer */
-    margin-top: 72px;
-    position: relative;
-    overflow: hidden; 
-  }
-}
-
-/* Background Overlays */
 .bg-overlay-top {
-  width: 566px; height: 566px;
-  top: -47px; left: 1032px;
-  border-radius: 50%;
-  background: #6A6BCC29; 
+  width: 566px;
+  height: 566px;
+  top: -47px;
+  border-radius: 9999px;
+  background: #6A6BCC29; /* 16% opacity */
   filter: blur(200px);
-  position: absolute;
-  z-index: 0;
+  backdrop-filter: blur(200px);
+  z-index: -1;
 }
 
 .bg-overlay-bottom {
-  width: 778px; height: 778px;
-  top: 608px; left: -293px;
-  border-radius: 50%;
+  width: 778px;
+  height: 778px;
+  top: 608px;
+  border-radius: 9999px;
   background: #8D8FFF26;
   filter: blur(200px);
-  position: absolute;
-  z-index: 0;
+  backdrop-filter: blur(200px);
+  z-index: -1;
+}
+
+:host {
+  display: block;
+  width: 100%; /* Full width for center-anchor positioning */
+  height: 950px; /* Tightened layout height */
+  margin: 0 auto;
+}
+
+/* Ensure images don't stretch */
+.object-contain {
+  object-fit: contain;
 }
