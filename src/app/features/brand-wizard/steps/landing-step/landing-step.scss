@@ -1,32 +1,113 @@
 /* background: #141B2C should be on the layout level */
 
+:host {
+  display: block;
+  width: 100%;
+  min-height: 950px;
+  position: relative;
+}
+
+.stage-container {
+  width: 1440px;
+  height: 950px;
+  position: relative;
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+@media (max-height: 940px) {
+  .stage-container {
+    transform: scale(0.85);
+  }
+}
+@media (max-height: 800px) {
+  .stage-container {
+    transform: scale(0.75);
+  }
+}
+
 .bg-overlay-top {
   width: 566px;
   height: 566px;
   top: -47px;
+  left: 50%;
+  margin-left: 312px;
   border-radius: 9999px;
   background: #6A6BCC29; /* 16% opacity */
   filter: blur(200px);
   backdrop-filter: blur(200px);
   z-index: -1;
+  position: absolute;
 }
 
 .bg-overlay-bottom {
   width: 778px;
   height: 778px;
   top: 608px;
+  left: 50%;
+  margin-left: -1013px;
   border-radius: 9999px;
   background: #8D8FFF26;
   filter: blur(200px);
   backdrop-filter: blur(200px);
   z-index: -1;
+  position: absolute;
 }
 
-:host {
-  display: block;
-  width: 100%; /* Full width for center-anchor positioning */
-  height: 950px; /* Tightened layout height */
-  margin: 0 auto;
+/* Ensure images don't stretch */
+.object-contain {
+  object-fit: contain;
+}
+
+// Remove overflow-hidden and allow vertical scroll
+body, html {
+  overflow-y: auto !important;
+  min-height: 100vh;
+}
+
+// Ensure .stage-container and overlays are adaptive
+.stage-container {
+  min-height: 950px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow-y: auto;
+}
+
+// Logical property migration for RTL support
+.stage-container {
+  padding-inline: 0;
+  margin-inline: auto;
+}
+
+// Responsive scaling for overlays
+.bg-overlay-top, .bg-overlay-bottom {
+  width: 705px;
+  height: 705px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1440px) {
+  .stage-container {
+    min-height: 800px;
+  }
+}
+@media (max-width: 1024px) {
+  .stage-container {
+    min-height: 600px;
+  }
+}
+@media (max-width: 768px) {
+  .stage-container {
+    min-height: 400px;
+    padding-bottom: 2rem;
+  }
 }
 
 /* Ensure images don't stretch */

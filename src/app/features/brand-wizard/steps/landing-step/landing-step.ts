@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router'; // CRITICAL: This was missing
 import { BrandWizardService } from '../../../../brand-wizard/services/brand-wizard.service';
+import { BrandI18nService } from '../../../../core/services/brand-i18n.service';
 
 @Component({
   selector: 'app-landing-step',
@@ -14,19 +15,14 @@ export class LandingStepComponent {
   // Use the Router type to tell TypeScript what this object can do
   private readonly router = inject(Router); 
   readonly wizard = inject(BrandWizardService);
+  public readonly i18n = inject(BrandI18nService);
 
   start() {
     const name = this.wizard.businessName();
-    
     if (name && name.trim()) {
       console.log('Starting identity for:', name);
-      
-      // 1. Update state to the first question
-      this.wizard.currentStep.set('location'); 
-      
-      // 2. Perform the navigation to the shell
-      this.router.navigate(['/brand-wizard']); 
+      this.wizard.currentStep.set('location');
+      this.router.navigate(['/brand-wizard']);
     }
   }
-  
 }

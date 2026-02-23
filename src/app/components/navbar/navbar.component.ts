@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, inject, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { I18nService } from '../../core/services/i18n.service';
+import { BrandI18nService } from '../../core/services/brand-i18n.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,10 +11,13 @@ import { I18nService } from '../../core/services/i18n.service';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(BrandI18nService);
   userName = 'Saud Al Qahtani';
-  // Use the actual image path from your assets
   isScrolled = signal(false);
+
+  toggleLanguage() {
+    this.i18n.toggleLanguage();
+  }
 
   @HostListener('window:scroll', [])
   onWindowScroll() {

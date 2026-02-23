@@ -13,23 +13,23 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
-  overflow: hidden; /* Prevents global scrolling at 100% zoom */
+  overflow-x: hidden;
+  overflow-y: auto !important;
 }
 
-/* Desktop - Lock scroll completely */
-/* Desktop - Lock scroll completely to match 1242px height screen */
+/* Desktop - Adjust scroll behavior */
 @media (min-width: 1024px) {
   html, body {
-    overflow: hidden !important;
-    height: 100vh;
+    overflow-y: auto !important;
+    height: auto;
+    min-height: 100vh;
   }
-  
-  /* Ensure the Angular root and wizard shell occupy full viewport */
-  app-root, app-wizard-shell, main {
-    height: 100vh;
-    overflow: hidden !important;
+  app-root, app-public-layout, app-wizard-shell, main {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible !important;
   }
 }
 
@@ -46,7 +46,7 @@ body {
   background-color: var(--bg-dark);
   color: white;
   @apply antialiased overflow-x-hidden;
-  /* Ensure the body itself doesn't trap events */
+  background-attachment: fixed;
   position: relative; 
 }
 
@@ -122,4 +122,55 @@ button {
     position: relative;
     z-index: 30;
     cursor: pointer !important;
+}
+
+body, html {
+  overflow-y: auto !important;
+  min-height: 100vh;
+}
+
+// Remove overflow-hidden globally
+* {
+  overflow: unset !important;
+}
+
+// Ensure input containers stack above overlays
+.business-input-container {
+  position: relative;
+  z-index: 50;
+}
+
+// Responsive scaling for app background
+.app-background {
+  background: #161B22;
+  min-height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+// Logical property migration for RTL
+.stage-container {
+  padding-inline: 0;
+  margin-inline: auto;
+}
+
+// Adaptive scroll for desktop and mobile
+@media (max-width: 1440px) {
+  body, html {
+    min-height: 800px;
+  }
+}
+@media (max-width: 1024px) {
+  body, html {
+    min-height: 600px;
+  }
+}
+@media (max-width: 768px) {
+  body, html {
+    min-height: 400px;
+    padding-bottom: 2rem;
+  }
 }

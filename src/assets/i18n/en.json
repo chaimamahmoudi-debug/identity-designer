@@ -1,0 +1,42 @@
+{
+  "navbar": {
+    "brandName": "Brand Builder",
+    "language": "العربية",
+    "userName": "Saud Al Qahtani"
+  },
+  "landingPage": {
+    "p1": "Craft a",
+    "p2": "Signature Brand",
+    "p3": "for Your Accommodation",
+    "subtitle": "From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.",
+    "inputPlaceholder": "Enter your business name",
+    "startBtn": "Start your identity",
+    "badge": "Create my hotel brand",
+    "typography": "TYPOGRAPHY",
+    "fontName": "Crimson Pro",
+    "fontRole": "Primary Heading",
+    "palette": "COLOR PALETTE"
+  },
+  "wizard": {
+    "back": "Back",
+    "continue": "Continue",
+    "q1Title": "Where is your business located?",
+    "q1Sub": "Help us reflect your destination through colors, symbols, and visual style.",
+    "q1Select": "Select Location",
+    "q2Title": "What Kind of place is it?",
+    "q2Sub": "Tell us what type of experience you offer to your guests.",
+    "q2Select": "Choose your accommodation type",
+    "q3Title": "Who’s your audience",
+    "q3Sub": "This ensures the brand visuals appeal to the guests you want to attract.",
+    "q3Placeholder": "Write or select one or more audiences",
+    "q4Title": "How should your brand feel",
+    "q4Sub": "This defines the mood and emotion behind your logo and color palette.",
+    "generateBtn": "Generate Brand Identity"
+  },
+  "loader": {
+    "title": "Crafting your brand identity...",
+    "step1": "Analyzing your property",
+    "step2": "Designing logo and color system",
+    "step3": "Defining brand voice"
+  }
+}

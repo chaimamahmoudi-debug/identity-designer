@@ -11,8 +11,11 @@
 
     <div class="flex items-center justify-end gap-2 md:gap-4">
       
-      <button class="hidden md:flex items-center gap-2 px-4 py-2 text-white hover:bg-white/5 transition-colors">
-        <span class="text-[14px] font-medium font-ibm">العربية</span>
+      <button class="hidden md:flex items-center gap-2 px-4 py-2 text-white hover:bg-white/5 transition-colors"
+              (click)="toggleLanguage()">
+        <span class="text-[14px] font-medium font-ibm">
+          {{ i18n.currentLang() === 'ar' ? 'English' : 'العربية' }}
+        </span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
         </svg>
