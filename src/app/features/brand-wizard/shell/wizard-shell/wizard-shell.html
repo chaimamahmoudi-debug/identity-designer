@@ -1,28 +1,36 @@
-<div class="h-full w-full flex flex-col relative items-center"
+<div class="h-full w-full flex flex-col relative items-center min-h-screen overflow-hidden"
      [attr.dir]="i18n.dir()" [attr.lang]="i18n.currentLang()">
   
   @if (['location', 'type', 'audience', 'feel'].includes(wizard.currentStep())) {
-    <div class="absolute top-0 left-0 w-full h-[8px] z-[60] bg-[#D9D9D9]">
-      <div class="h-full bg-[#00BC7D] transition-all duration-500" 
+    <div class="fixed top-[88px] left-0 w-full h-[8px] z-[60] bg-[#1E293B]">
+      <div class="h-full bg-[#00C07F] transition-all duration-500 ease-out" 
            [style.width.%]="wizard.progress()"></div>
     </div>
   }
 
-  
+  @if (wizard.currentStep() !== 'landing') {
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div class="absolute bg-glow-purple opacity-20 blur-[128px]" 
+           style="width: 483px; height: 474px; top: 55px; left: -21px; border-radius: 50%;">
+      </div>
+
+      <div class="absolute bg-glow-green opacity-20 blur-[128px]" 
+           style="width: 600px; height: 600px; bottom: -150px; right: -150px; border-radius: 50%;">
+      </div>
+    </div>
+  }
 
   <div class="relative z-20 w-full h-full flex flex-col items-center transition-all duration-500"
-       [class.max-w-[440px]]="wizard.currentStep() !== 'result'"
-       [class.md:max-w-[1440px]]="wizard.currentStep() !== 'result'"
-       [class.px-4]="wizard.currentStep() !== 'result'"
-       [class.md:px-[104px]]="wizard.currentStep() !== 'result'"
-       [class.pt-[96px]]="wizard.currentStep() !== 'result' && wizard.currentStep() !== 'landing'">
+       [class.max-w-[1440px]]="wizard.currentStep() !== 'result'"
+       [class.px-[104px]]="wizard.currentStep() !== 'result'"
+       [class.pt-[160px]]="wizard.currentStep() !== 'result' && wizard.currentStep() !== 'landing'">
        
     @switch (wizard.currentStep()) {
       @case ('landing') { <app-landing-step class="h-full w-full"></app-landing-step> }
-      @case ('location') { <app-step-location></app-step-location> }
-      @case ('audience') { <app-step-audience></app-step-audience> }
-      @case ('type') { <app-step-accommodation></app-step-accommodation> }
-      @case ('feel') { <app-step-feel></app-step-feel> }
+      @case ('location') { <app-step-location class="w-full"></app-step-location> }
+      @case ('type') { <app-step-accommodation class="w-full"></app-step-accommodation> }
+      @case ('audience') { <app-step-audience class="w-full"></app-step-audience> }
+      @case ('feel') { <app-step-feel class="w-full"></app-step-feel> }
       @case ('loading') { <app-step-loading></app-step-loading> }
       @case ('result') { <app-step-result></app-step-result> }
     }

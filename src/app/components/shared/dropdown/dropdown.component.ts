@@ -15,7 +15,6 @@ export interface DropdownOption {
   template: `
     <div class="w-full max-w-[1038px]">
       <div class="relative">
-        <!-- Input Trigger: 1038px x 80px -->
         <button
           type="button"
           [id]="dropdownId()"
@@ -41,41 +40,28 @@ export interface DropdownOption {
           </svg>
         </button>
 
-        <!-- Dropdown Overlay: 1042px x 475px, positioned 81px from input -->
-        @if (isOpen()) {
-          <div class="absolute z-50 w-[calc(100%+4px)] -left-[2px] bg-[#0F172A] border border-[#323946] rounded-lg shadow-[0px_8px_32px_0px_#0000005E] backdrop-blur-md overflow-hidden"
-     style="top: 81px; max-height: 400px;">
-    
-    <div class="overflow-y-scroll max-h-[400px] custom-scrollbar">
-              @for (option of options(); track option.value) {
-                <button
-                  type="button"
-                  (click)="selectOption(option)"
-                  [disabled]="option.disabled"
-                  class="w-full h-16 px-8 py-4 text-white text-[18px] font-ibm text-left 
-                         border-b border-[#323946] last:border-b-0
-                         flex items-center justify-between
-                         hover:bg-[#1E293B] focus:bg-[#1E293B] focus:outline-none
-                         disabled:opacity-30 disabled:cursor-not-allowed 
-                         transition-all duration-200"
-                  [class.bg-[#1E293B]]="value() === option.value"
-                  [class.text-[#8D8FFF]]="value() === option.value"
-                >
-                  <span>{{ option.label }}</span>
-                  @if (value() === option.value) {
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  } @else {
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M9 5L16 12L9 19" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  }
-                </button>
-              }
-            </div>
-          </div>
-        }
+@if (isOpen()) {
+  <div class="absolute z-[100] w-full left-0 mt-2 bg-[#0F172A] border border-[#323946] rounded-lg shadow-[0px_8px_32px_0px_rgba(0,0,0,0.5)] backdrop-blur-md overflow-hidden">
+    <div class="overflow-y-auto max-h-[320px] custom-scrollbar flex flex-col">
+      @for (option of options(); track option.value) {
+        <button
+          type="button"
+          (click)="selectOption(option)"
+          [disabled]="option.disabled"
+          class="w-full h-16 px-8 py-4 text-white text-[18px] font-ibm text-left 
+                 border-b border-[#323946] last:border-b-0
+                 flex items-center justify-start
+                 hover:bg-[#1E293B] focus:bg-[#1E293B] focus:outline-none
+                 transition-all duration-200"
+          [class.bg-[#1E293B]]="value() === option.value"
+          [class.text-[#8D8FFF]]="value() === option.value"
+        >
+          <span>{{ option.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+}
       </div>
 
       @if (error()) {
@@ -113,6 +99,11 @@ export interface DropdownOption {
     .font-ibm {
       font-family: 'IBM Plex Sans', sans-serif;
     }
+    
+    /* Ensure child buttons don't have redundant focus rings */
+    button:focus {
+      outline: none;
+    }
   `],
   providers: [
     {
@@ -138,9 +129,9 @@ export class DropdownComponent implements ControlValueAccessor {
     const option = this.options().find(o => o.value === this.value());
     return option?.label || '';
   });
-  
-  private onChange: (value: string) => void = () => {};
-  private onTouched: () => void = () => {};
+
+  private onChange: (value: string) => void = () => { };
+  private onTouched: () => void = () => { };
 
   protected toggleOpen(): void {
     if (!this.disabled()) {
@@ -156,7 +147,6 @@ export class DropdownComponent implements ControlValueAccessor {
     }
   }
 
-  // ControlValueAccessor implementation
   writeValue(value: string): void {
     this.value.set(value || '');
   }
@@ -169,7 +159,5 @@ export class DropdownComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState(isDisabled: boolean): void {
-    // The disabled input handles this
-  }
+  setDisabledState(isDisabled: boolean): void { }
 }

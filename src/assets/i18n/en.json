@@ -4,13 +4,14 @@
     "language": "العربية",
     "userName": "Saud Al Qahtani"
   },
-  "landingPage": {
-    "p1": "Craft a",
-    "p2": "Signature Brand for Your",
-    "p3": "for Your Accommodation",
-    "subtitle": "From Asir to AlUla: Your accommodation brand in minutes, logo, colors, kit.",
-    "inputPlaceholder": "Enter your business name",
-    "startBtn": "Start your identity",
+ "landingPage": {
+  "p1": "Craft a",
+  "p2": "Signature Brand for Your",
+  "p3": "Accommodation",
+  "subtitle_line1": "From Asir to AlUla: Your accommodation brand in minutes, logo, colors,",
+  "subtitle_line2": "kit.",
+  "inputPlaceholder": "Enter your business name",
+  "startBtn": "Start your identity",
     "badge": "Create my hotel brand",
     "typography": "TYPOGRAPHY",
     "fontName": "Crimson Pro",
