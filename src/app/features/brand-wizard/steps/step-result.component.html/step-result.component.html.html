@@ -1,15 +1,28 @@
-<div class="flex flex-col w-full pt-[140px] px-8 pb-10 gap-6 h-screen overflow-hidden">
+
+<ng-container *ngIf="loading; else loaded">
+  <div class="flex items-center justify-center h-screen">
+    <span class="text-white text-2xl">Generating your brand identity...</span>
+  </div>
+</ng-container>
+<ng-template #loaded>
+  <ng-container *ngIf="!brand && !loading">
+    <div class="flex items-center justify-center h-screen">
+      <span class="text-red-400 text-xl">No brand data available.</span>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="brand">
+    <div class="flex flex-col w-full pt-[140px] px-8 pb-10 gap-6 h-screen overflow-hidden">
 
   <div class="w-full h-[64px] flex flex-shrink-0 items-center justify-between px-6 
               bg-[#FFFFFF1A] border border-[#FFFFFF0D] rounded-lg 
               shadow-[0px_8px_32px_0px_#0000005E] backdrop-blur-md">
     <div class="flex items-center gap-4">
       <span class="text-[#BFC5D1] text-sm font-medium">Brand Name:</span>
-      <span class="text-white text-xl font-bold">{{ wizard.generatedBrand().name }}</span>
+      <span class="text-white text-xl font-bold">{{ brand.brand_identity.name }}</span>
       <div class="flex gap-2 ml-4">
-        @for (tag of wizard.generatedBrand().tags; track tag) {
+        <ng-container *ngFor="let tag of wizard.audience()">
           <span class="px-4 py-1 border border-[#667085] rounded-full text-xs text-[#BFC5D1]">{{ tag }}</span>
-        }
+        </ng-container>
       </div>
     </div>
 
@@ -70,14 +83,15 @@
       </div>
 
       <div class="flex flex-col items-center gap-3 border-b border-[#FFFFFF1A] pb-10 text-center">
-        <h1 class="text-white text-[32px] font-ibm">{{ wizard.generatedBrand().name }}</h1>
+        <h1 class="text-white text-[32px] font-ibm">{{ brand.brand_identity.name }}</h1>
         <p class="text-[#BFC5D1] text-xs uppercase tracking-[0.2em]">Brand Identity Kit</p>
-        <p class="text-[#BFC5D1] text-sm leading-6 max-w-[588px] mt-4">{{ wizard.generatedBrand().description }}</p>
+        <p class="text-[#BFC5D1] text-sm leading-6 max-w-[588px] mt-4">{{ brand.brand_identity.brand_summary }}</p>
       </div>
 
       <div class="w-full h-[248px] bg-[#FFFFFF0D] border-t border-[#FFFFFF1A] rounded-2xl flex items-center justify-center">
         <div class="w-32 h-32 bg-[#1B345E] rounded-2xl flex items-center justify-center text-white text-6xl font-serif">
-          {{ wizard.generatedBrand().logoLetter }}
+          <!-- Placeholder for logo or letter -->
+          <span>{{ brand.brand_identity.name.charAt(0) }}</span>
         </div>
       </div>
 
@@ -91,11 +105,11 @@
         <div class="flex-1 bg-[#FFFFFF08] border-t border-[#FFFFFF1A] rounded-t-2xl p-4">
           <p class="text-[#BFC5D1] text-xs mb-4">Color Palette</p>
           <div class="flex flex-col gap-2">
-            @for (color of wizard.generatedBrand().colors; track color) {
-              <div class="h-[47px] w-full rounded-[10px] flex items-center px-4" [style.backgroundColor]="color">
-                <span class="text-white text-xs font-mono drop-shadow-md">{{ color }}</span>
+            <ng-container *ngFor="let color of brand.brand_identity?.color_palette">
+              <div class="h-[47px] w-full rounded-[10px] flex items-center px-4" [style.backgroundColor]="color.hex">
+                <span class="text-white text-xs font-mono drop-shadow-md">{{ color.hex }} ({{ color.name }})</span>
               </div>
-            }
+            </ng-container>
           </div>
         </div>
       </div>
@@ -133,3 +147,5 @@
     </div>
   </div>
 </div>
+  </ng-container>
+</ng-template>

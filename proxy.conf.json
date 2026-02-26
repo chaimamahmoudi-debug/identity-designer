@@ -1,0 +1,16 @@
+{
+  "/api": {
+    "target": "https://dev-identitydesigner-api.tourism.sa",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
+{
+  "/api": {
+    "target": "https://dev-identitydesigner-api.tourism.sa",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

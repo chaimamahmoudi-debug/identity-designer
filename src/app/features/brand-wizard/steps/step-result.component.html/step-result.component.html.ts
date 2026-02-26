@@ -1,3 +1,4 @@
+
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BrandWizardService } from '../../../../brand-wizard/services/brand-wizard.service';
@@ -11,12 +12,10 @@ import { BrandWizardService } from '../../../../brand-wizard/services/brand-wiza
 })
 export class StepResultComponent {
   wizard = inject(BrandWizardService);
-
-  // Add this signal to manage the active tab
   activeTab = signal<string>('Welcome Message');
+  setTab(tabName: string) { this.activeTab.set(tabName); }
 
-  // Helper to change tabs
-  setTab(tabName: string) {
-    this.activeTab.set(tabName);
-  }
+  get brand() { return this.wizard.brandIdentity(); }
+  get loading() { return this.wizard.loading(); }
+  get error() { return this.wizard.error(); }
 }
